@@ -26,14 +26,14 @@ public class OpenMenuAction extends Action {
 
 		final UUID uuid = player.getUniqueId();
 
-		player.getScheduler().runDelayed(Main.getPlugin(), scheduledTask -> {
+		player.getScheduler().run(Main.getPlugin(), scheduledTask -> {
 			final Player player2 = Bukkit.getPlayer(uuid);
 			if (player2 == null) {
 				Main.getPlugin().getLogger().warning("Player " + uuid + " left while running openmenu action");
 				return;
 			}
 			new Menu(player, menu, value);
-		}, null, 0);
+		}, null);
 		return false;
 	}
 

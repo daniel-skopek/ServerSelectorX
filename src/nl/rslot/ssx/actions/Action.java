@@ -109,11 +109,10 @@ public abstract class Action {
 		// For example, for the 'open-menu', 'has-effect', or 'has-hidden-others' conditions.
 		// Menus are opened in the next tick. Items need to be refreshed after the menu is opened,
 		// so updateSsxItems() should be in a scheduled task as well.
-		player.getScheduler().runDelayed(
+		player.getScheduler().run(
 				Main.getPlugin(),
 				scheduledTask -> Main.getPlugin().getHotbarItemManager().updateSsxItems(player),
-				null,
-				0);
+				null);
 
 		return close;
 	}

@@ -23,7 +23,11 @@ public class DelayAction extends Action {
 			return false;
 		}
 
-		player.getScheduler().runDelayed(Main.getPlugin(), scheduledTask -> Action.runAction(player, actionString), null, delay);
+		if (delay <= 0) {
+			player.getScheduler().run(Main.getPlugin(), scheduledTask -> Action.runAction(player, actionString), null);
+		} else {
+			player.getScheduler().runDelayed(Main.getPlugin(), scheduledTask -> Action.runAction(player, actionString), null, delay);
+		}
 		return false;
 	}
 

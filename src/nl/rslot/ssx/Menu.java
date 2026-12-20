@@ -58,7 +58,7 @@ public class Menu extends IconMenu {
 			return;
 		}
 
-		final int updateInterval = config.getInt("update-interval", 100);
+		final int updateInterval = Math.max(1, config.getInt("update-interval", 100));
 
 		player.getScheduler().runAtFixedRate(Main.getPlugin(), scheduledTask -> {
 			if (Menu.this.closed) { // menu has been closed
@@ -71,7 +71,7 @@ public class Menu extends IconMenu {
 			if (config.getBoolean("disable-updates", false)) {
 				scheduledTask.cancel();
 			}
-		}, null, 0, updateInterval);
+		}, null, 1, updateInterval);
 	}
 
 	private void addItems() {
