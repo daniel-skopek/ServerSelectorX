@@ -181,8 +181,8 @@ public class ConditionalItem {
 			}
 
 			if (modelData != null) {
-                builder.modelData(modelData);
-            }
+				builder.editNbt(nbt -> nbt.setInteger("CustomModelData", modelData));
+			}
 
 			if (nbtJson != null) {
 				try {
